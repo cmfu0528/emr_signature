@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小兒部 24 小時內電子病歷簽章率 BI 儀表板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <h1>小兒部 24 小時內電子病歷簽章率 BI</h1>
+          <p class="subtitle">生醫院區 / 新竹院區・科部與個人月累計及日簽章率互動分析</p>
+        </div>
+        <div class="meta-pills">
+          <span class="meta-pill" id="meta-date-range">日期區間：載入中...</span>
+          <span class="meta-pill" id="meta-valid-days">有效報表：-- 天</span>
+          <span class="meta-pill" id="meta-updated">更新時間：--</span>
+          <span class="meta-pill warn-pill hidden" id="meta-skipped-pill" title="點擊查看略過檔案明細"></span>
+        </div>
+      </div>
+      <nav class="tab-nav" role="tablist">
+        <button class="tab-btn active" data-tab="monthly-dept" role="tab" aria-selected="true">1. 科部月累計簽章率</button>
+        <button class="tab-btn" data-tab="monthly-personal" role="tab" aria-selected="false">2. 個人月累計簽章率</button>
+        <button class="tab-btn" data-tab="daily-dept" role="tab" aria-selected="false">3. 科部日簽章率</button>
+        <button class="tab-btn" data-tab="daily-personal" role="tab" aria-selected="false">4. 個人日簽章率</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="notice-banner" id="skipped-banner"></div>
+
+    <!-- ==================== TAB 1: 科部月累計簽章率 ==================== -->
+    <section class="tab-panel active" id="panel-monthly-dept">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="md-campus">院區</label>
+          <select id="md-campus">
+            <option value="ALL">全部（生醫 + 新竹）</option>
+            <option value="生醫">生醫兒科</option>
+            <option value="新竹">新竹兒科</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="md-month">月份快選</label>
+          <select id="md-month"></select>
+        </div>
+        <div class="filter-group">
+          <label for="md-start">起始參考日期</label>
+          <input type="date" id="md-start" />
+        </div>
+        <div class="filter-group">
+          <label for="md-end">結束參考日期</label>
+          <input type="date" id="md-end" />
+        </div>
+        <div class="filter-group">
+          <label>&nbsp;</label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="md-month-end-only" />
+            僅看各月最新快照
+          </label>
+        </div>
+        <div class="filter-group">
+          <label>&nbsp;</label>
+          <div class="inline-controls">
+            <button class="btn" id="md-reset">重設篩選</button>
+            <button class="btn btn-primary" id="md-export">匯出 CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="md-kpis"></div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">科部月累計簽章率趨勢</h2>
+              <p class="card-subtitle">依參考日期追蹤當月累計簽章率變化（虛線為 99% 警戒線）</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart-md-trend"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">各月份最終累計簽章率對比</h2>
+              <p class="card-subtitle">取各月份最後一個可用參考日之月累計簽章率（虛線為 99% 警戒線）</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart-md-monthly-bar"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">科部月累計明細表</h2>
+            <p class="card-subtitle" id="md-table-count">共 0 筆</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="table-md">
+            <thead>
+              <tr>
+                <th data-sort="date">參考日期 <span class="sort-arrow">↕</span></th>
+                <th data-sort="month">月份 <span class="sort-arrow">↕</span></th>
+                <th data-sort="campus">院區 <span class="sort-arrow">↕</span></th>
+                <th data-sort="total" class="num">總筆數 <span class="sort-arrow">↕</span></th>
+                <th data-sort="completed" class="num">24hr已完成 <span class="sort-arrow">↕</span></th>
+                <th data-sort="uncompleted" class="num">未完成筆數 <span class="sort-arrow">↕</span></th>
+                <th data-sort="rate" class="num">月累計簽章率 <span class="sort-arrow">↕</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 個人月累計簽章率 ==================== -->
+    <section class="tab-panel" id="panel-monthly-personal">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="mp-month">月份快選</label>
+          <select id="mp-month"></select>
+        </div>
+        <div class="filter-group">
+          <label for="mp-date">參考日期（⭐ 為該月最後可用日）</label>
+          <div class="inline-controls">
+            <button class="btn btn-icon" id="mp-prev-date" title="前一個參考日期">◀</button>
+            <select id="mp-date"></select>
+            <button class="btn btn-icon" id="mp-next-date" title="下一個參考日期">▶</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label for="mp-campus">院區</label>
+          <select id="mp-campus">
+            <option value="ALL">全部（生醫 + 新竹）</option>
+            <option value="生醫">生醫兒科個人</option>
+            <option value="新竹">新竹兒科個人</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="mp-threshold">簽章率篩選</label>
+          <select id="mp-threshold">
+            <option value="ALL">全部人員</option>
+            <option value="LT100">未達 100%</option>
+            <option value="LT99">低於 99%（警戒線）</option>
+            <option value="LT95">低於 95%</option>
+            <option value="LT90">低於 90%</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="mp-search">搜尋姓名 / 員工編號</label>
+          <input type="text" id="mp-search" placeholder="輸入姓名或員編..." />
+        </div>
+        <div class="filter-group">
+          <label>&nbsp;</label>
+          <div class="inline-controls">
+            <button class="btn" id="mp-reset">重設</button>
+            <button class="btn btn-primary" id="mp-export">匯出 CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="mp-kpis"></div>
+
+      <div class="charts-grid asymmetric">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">個人月累計簽章率排行</h2>
+              <p class="card-subtitle" id="mp-bar-subtitle">由低至高排序，點擊長條或下方表格列可檢視個人歷史走勢</p>
+            </div>
+            <button class="btn" id="mp-toggle-order">切換排序：低→高</button>
+          </div>
+          <div class="chart-wrap tall">
+            <canvas id="chart-mp-bar"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="mp-person-title">單一醫師月累計歷史趨勢</h2>
+              <p class="card-subtitle" id="mp-person-subtitle">點選左側圖表或下方表格任一醫師</p>
+            </div>
+            <select id="mp-person-select" style="height:32px;border:1px solid #cbd5e1;border-radius:6px;padding:0 8px;font-size:0.84rem;"></select>
+          </div>
+          <div class="chart-wrap tall">
+            <canvas id="chart-mp-trend"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">個人月累計明細表</h2>
+            <p class="card-subtitle" id="mp-table-count">共 0 筆（點擊任一列可追蹤該醫師歷史趨勢）</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="table-mp">
+            <thead>
+              <tr>
+                <th data-sort="date">參考日期 <span class="sort-arrow">↕</span></th>
+                <th data-sort="month">月份 <span class="sort-arrow">↕</span></th>
+                <th data-sort="campus">院區 <span class="sort-arrow">↕</span></th>
+                <th data-sort="emp_id">員工編號 <span class="sort-arrow">↕</span></th>
+                <th data-sort="name">姓名 <span class="sort-arrow">↕</span></th>
+                <th data-sort="total" class="num">總筆數 <span class="sort-arrow">↕</span></th>
+                <th data-sort="completed" class="num">24hr已完成 <span class="sort-arrow">↕</span></th>
+                <th data-sort="uncompleted" class="num">未完成筆數 <span class="sort-arrow">↕</span></th>
+                <th data-sort="rate" class="num">月累計簽章率 <span class="sort-arrow">↕</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 科部日簽章率 ==================== -->
+    <section class="tab-panel" id="panel-daily-dept">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label for="dd-campus">院區</label>
+          <select id="dd-campus">
+            <option value="ALL">全部（生醫 + 新竹）</option>
+            <option value="生醫">生醫兒科</option>
+            <option value="新竹">新竹兒科</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="dd-month">月份快選</label>
+          <select id="dd-month"></select>
+        </div>
+        <div class="filter-group">
+          <label for="dd-start">起始日期</label>
+          <input type="date" id="dd-start" />
+        </div>
+        <div class="filter-group">
+          <label for="dd-end">結束日期</label>
+          <input type="date" id="dd-end" />
+        </div>
+        <div class="filter-group">
+          <label>&nbsp;</label>
+          <div class="inline-controls">
+            <button class="btn" id="dd-reset">重設篩選</button>
+            <button class="btn btn-primary" id="dd-export">匯出 CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="dd-kpis"></div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">科部日簽章率明細表</h2>
+            <p class="card-subtitle" id="dd-table-count">共 0 筆</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="table-dd">
+            <thead>
+              <tr>
+                <th data-sort="date">參考日期 <span class="sort-arrow">↕</span></th>
+                <th data-sort="campus">院區 <span class="sort-arrow">↕</span></th>
+                <th data-sort="total" class="num">當日總筆數 <span class="sort-arrow">↕</span></th>
+                <th data-sort="completed" class="num">24hr已完成 <span class="sort-arrow">↕</span></th>
+                <th data-sort="uncompleted" class="num">未完成筆數 <span class="sort-arrow">↕</span></th>
+                <th data-sort="rate" class="num">日簽章率 <span class="sort-arrow">↕</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">科部每日簽章率走勢</h2>
+              <p class="card-subtitle">累積報表之單日簽章率（虛線為 99% 警戒線）</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart-dd-trend"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">每日 24hr 未完成筆數分佈</h2>
+              <p class="card-subtitle">快速辨識未完成筆數偏高的日期與院區</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart-dd-uncompleted"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 個人日簽章率 ==================== -->
+    <section class="tab-panel" id="panel-daily-personal">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label>檢視模式</label>
+          <div class="segmented" id="dp-mode-group">
+            <button type="button" class="active" data-mode="single">單日檢視</button>
+            <button type="button" data-mode="range">日期區間彙總</button>
+          </div>
+        </div>
+
+        <div class="filter-group" id="dp-single-date-group">
+          <label for="dp-date">參考日期</label>
+          <div class="inline-controls">
+            <button class="btn btn-icon" id="dp-prev-date" title="前一個參考日期">◀</button>
+            <select id="dp-date"></select>
+            <button class="btn btn-icon" id="dp-next-date" title="下一個參考日期">▶</button>
+          </div>
+        </div>
+
+        <div class="filter-group hidden" id="dp-month-group">
+          <label for="dp-month">月份快選</label>
+          <select id="dp-month"></select>
+        </div>
+        <div class="filter-group hidden" id="dp-start-group">
+          <label for="dp-start">起始日期</label>
+          <input type="date" id="dp-start" />
+        </div>
+        <div class="filter-group hidden" id="dp-end-group">
+          <label for="dp-end">結束日期</label>
+          <input type="date" id="dp-end" />
+        </div>
+
+        <div class="filter-group">
+          <label for="dp-campus">院區</label>
+          <select id="dp-campus">
+            <option value="ALL">全部（生醫 + 新竹）</option>
+            <option value="生醫">生醫個人</option>
+            <option value="新竹">新竹個人</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="dp-threshold">簽章率篩選</label>
+          <select id="dp-threshold">
+            <option value="ALL">全部人員</option>
+            <option value="LT100">未達 100%</option>
+            <option value="LT99">低於 99%（警戒線）</option>
+            <option value="LT95">低於 95%</option>
+            <option value="LT90">低於 90%</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="dp-search">搜尋姓名 / 員工編號</label>
+          <input type="text" id="dp-search" placeholder="輸入姓名或員編..." />
+        </div>
+        <div class="filter-group">
+          <label>&nbsp;</label>
+          <div class="inline-controls">
+            <button class="btn" id="dp-reset">重設</button>
+            <button class="btn btn-primary" id="dp-export">匯出 CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="dp-kpis"></div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="dp-table-title">個人日簽章率明細表</h2>
+            <p class="card-subtitle" id="dp-table-count">共 0 筆（點擊任一列可追蹤該醫師逐日表現）</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="table-dp">
+            <thead>
+              <tr>
+                <th data-sort="date_col" id="dp-th-date">參考日期 <span class="sort-arrow">↕</span></th>
+                <th data-sort="campus">院區 <span class="sort-arrow">↕</span></th>
+                <th data-sort="emp_id">員工編號 <span class="sort-arrow">↕</span></th>
+                <th data-sort="name">姓名 <span class="sort-arrow">↕</span></th>
+                <th data-sort="total" class="num">總筆數 <span class="sort-arrow">↕</span></th>
+                <th data-sort="completed" class="num">24hr已完成 <span class="sort-arrow">↕</span></th>
+                <th data-sort="uncompleted" class="num">未完成筆數 <span class="sort-arrow">↕</span></th>
+                <th data-sort="rate" class="num">簽章率 <span class="sort-arrow">↕</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="charts-grid asymmetric">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="dp-bar-title">個人日簽章率排行</h2>
+              <p class="card-subtitle" id="dp-bar-subtitle">由低至高排序，點擊長條或上方表格列可看個人逐日明細走勢</p>
+            </div>
+            <button class="btn" id="dp-toggle-order">切換排序：低→高</button>
+          </div>
+          <div class="chart-wrap tall">
+            <canvas id="chart-dp-bar"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="dp-person-title">單一醫師逐日簽章率走勢</h2>
+              <p class="card-subtitle" id="dp-person-subtitle">點選左側圖表或上方表格任一醫師</p>
+            </div>
+            <select id="dp-person-select" style="height:32px;border:1px solid #cbd5e1;border-radius:6px;padding:0 8px;font-size:0.84rem;"></select>
+          </div>
+          <div class="chart-wrap tall">
+            <canvas id="chart-dp-trend"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <span>資料來源：EMR_signature_xlsx（僅擷取小兒部 8 張簽章率工作表，已略過當月累計明細）</span>
+    <span id="footer-stats"></span>
+  </footer>
+
+  <script src="data/emr_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

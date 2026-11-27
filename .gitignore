@@ -1,0 +1,26 @@
+# Secrets & environment variables (NEVER commit passwords)
+.env
+*.env
+
+# Raw hospital Excel reports & downloaded archives
+EMR_signature_xlsx/
+EMR_signature_24hr_download/
+*.xlsx
+*.xls
+*.zip
+~$*
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.cache/
+cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
