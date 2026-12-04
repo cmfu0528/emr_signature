@@ -57649,5 +57649,988 @@
         }
       ]
     }
+  },
+  {
+    "參考日期": "2026-12-01",
+    "月份": "2026-12",
+    "民國月份": "11512",
+    "來源檔案": "【每日派送】每日(含當月累計)24小時內電子病歷簽章完成率報表_X120261244365.xlsx",
+    "月累計簽章率": {
+      "生醫兒科": {
+        "department": "小兒部",
+        "total": 372,
+        "completed": 369,
+        "uncompleted": 3,
+        "rate": 99.19
+      },
+      "生醫兒科個人": [
+        {
+          "emp_id": "G05925",
+          "name": "黃厚瑄",
+          "department": "小兒部",
+          "total": 46,
+          "completed": 43,
+          "uncompleted": 3,
+          "rate": 93.48
+        },
+        {
+          "emp_id": "G00741",
+          "name": "徐千婷",
+          "department": "小兒部",
+          "total": 59,
+          "completed": 59,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G01238",
+          "name": "廖君樺",
+          "department": "小兒部",
+          "total": 72,
+          "completed": 72,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G01580",
+          "name": "廖霙鳳",
+          "department": "小兒部",
+          "total": 20,
+          "completed": 20,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G02462",
+          "name": "賴佳妤",
+          "department": "小兒部",
+          "total": 14,
+          "completed": 14,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G02819",
+          "name": "劉思妤",
+          "department": "小兒部",
+          "total": 47,
+          "completed": 47,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G03466",
+          "name": "徐健豪",
+          "department": "小兒部",
+          "total": 18,
+          "completed": 18,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G04362",
+          "name": "朱壬杰",
+          "department": "小兒部",
+          "total": 20,
+          "completed": 20,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G04807",
+          "name": "趙佑晴",
+          "department": "小兒部",
+          "total": 37,
+          "completed": 37,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G05440",
+          "name": "陳薏如",
+          "department": "小兒部",
+          "total": 39,
+          "completed": 39,
+          "uncompleted": 0,
+          "rate": 100.0
+        }
+      ],
+      "新竹兒科": {
+        "department": "小兒部",
+        "total": 464,
+        "completed": 464,
+        "uncompleted": 0,
+        "rate": 100.0
+      },
+      "新竹兒科個人": [
+        {
+          "emp_id": "H01092",
+          "name": "楊德亮",
+          "department": "小兒部",
+          "total": 56,
+          "completed": 56,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H01546",
+          "name": "林函怡",
+          "department": "小兒部",
+          "total": 44,
+          "completed": 44,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H01871",
+          "name": "洪瑋勵",
+          "department": "小兒部",
+          "total": 56,
+          "completed": 56,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H02351",
+          "name": "賀紹茹",
+          "department": "小兒部",
+          "total": 63,
+          "completed": 63,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H04579",
+          "name": "葉晴",
+          "department": "小兒部",
+          "total": 36,
+          "completed": 36,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H04965",
+          "name": "陳心渝",
+          "department": "小兒部",
+          "total": 39,
+          "completed": 39,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H05084",
+          "name": "吳愷祐",
+          "department": "小兒部",
+          "total": 23,
+          "completed": 23,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H06372",
+          "name": "許瑋芸",
+          "department": "小兒部",
+          "total": 31,
+          "completed": 31,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H07242",
+          "name": "黃翊展",
+          "department": "小兒部",
+          "total": 8,
+          "completed": 8,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41019",
+          "name": "張寶玲",
+          "department": "小兒部",
+          "total": 37,
+          "completed": 37,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41041",
+          "name": "傅俊閔",
+          "department": "小兒部",
+          "total": 8,
+          "completed": 8,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41046",
+          "name": "李孟如",
+          "department": "小兒部",
+          "total": 4,
+          "completed": 4,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41052",
+          "name": "陳麒年",
+          "department": "小兒部",
+          "total": 59,
+          "completed": 59,
+          "uncompleted": 0,
+          "rate": 100.0
+        }
+      ]
+    },
+    "日簽章率": {
+      "生醫兒科": {
+        "department": "小兒部",
+        "total": 372,
+        "completed": 369,
+        "uncompleted": 3,
+        "rate": 99.19
+      },
+      "生醫個人": [
+        {
+          "emp_id": "G05925",
+          "name": "黃厚瑄",
+          "department": "小兒部",
+          "total": 46,
+          "completed": 43,
+          "uncompleted": 3,
+          "rate": 93.48
+        },
+        {
+          "emp_id": "G00741",
+          "name": "徐千婷",
+          "department": "小兒部",
+          "total": 59,
+          "completed": 59,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G01238",
+          "name": "廖君樺",
+          "department": "小兒部",
+          "total": 72,
+          "completed": 72,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G01580",
+          "name": "廖霙鳳",
+          "department": "小兒部",
+          "total": 20,
+          "completed": 20,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G02462",
+          "name": "賴佳妤",
+          "department": "小兒部",
+          "total": 14,
+          "completed": 14,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G02819",
+          "name": "劉思妤",
+          "department": "小兒部",
+          "total": 47,
+          "completed": 47,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G03466",
+          "name": "徐健豪",
+          "department": "小兒部",
+          "total": 18,
+          "completed": 18,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G04362",
+          "name": "朱壬杰",
+          "department": "小兒部",
+          "total": 20,
+          "completed": 20,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G04807",
+          "name": "趙佑晴",
+          "department": "小兒部",
+          "total": 37,
+          "completed": 37,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G05440",
+          "name": "陳薏如",
+          "department": "小兒部",
+          "total": 39,
+          "completed": 39,
+          "uncompleted": 0,
+          "rate": 100.0
+        }
+      ],
+      "新竹兒科": {
+        "department": "小兒部",
+        "total": 464,
+        "completed": 464,
+        "uncompleted": 0,
+        "rate": 100.0
+      },
+      "新竹個人": [
+        {
+          "emp_id": "H01092",
+          "name": "楊德亮",
+          "department": "小兒部",
+          "total": 56,
+          "completed": 56,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H01546",
+          "name": "林函怡",
+          "department": "小兒部",
+          "total": 44,
+          "completed": 44,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H01871",
+          "name": "洪瑋勵",
+          "department": "小兒部",
+          "total": 56,
+          "completed": 56,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H02351",
+          "name": "賀紹茹",
+          "department": "小兒部",
+          "total": 63,
+          "completed": 63,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H04579",
+          "name": "葉晴",
+          "department": "小兒部",
+          "total": 36,
+          "completed": 36,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H04965",
+          "name": "陳心渝",
+          "department": "小兒部",
+          "total": 39,
+          "completed": 39,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H05084",
+          "name": "吳愷祐",
+          "department": "小兒部",
+          "total": 23,
+          "completed": 23,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H06372",
+          "name": "許瑋芸",
+          "department": "小兒部",
+          "total": 31,
+          "completed": 31,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H07242",
+          "name": "黃翊展",
+          "department": "小兒部",
+          "total": 8,
+          "completed": 8,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41019",
+          "name": "張寶玲",
+          "department": "小兒部",
+          "total": 37,
+          "completed": 37,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41041",
+          "name": "傅俊閔",
+          "department": "小兒部",
+          "total": 8,
+          "completed": 8,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41046",
+          "name": "李孟如",
+          "department": "小兒部",
+          "total": 4,
+          "completed": 4,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41052",
+          "name": "陳麒年",
+          "department": "小兒部",
+          "total": 59,
+          "completed": 59,
+          "uncompleted": 0,
+          "rate": 100.0
+        }
+      ]
+    }
+  },
+  {
+    "參考日期": "2026-12-02",
+    "月份": "2026-12",
+    "民國月份": "11512",
+    "來源檔案": "【每日派送】每日(含當月累計)24小時內電子病歷簽章完成率報表_X120261244414.xlsx",
+    "月累計簽章率": {
+      "生醫兒科": {
+        "department": "小兒部",
+        "total": 729,
+        "completed": 692,
+        "uncompleted": 37,
+        "rate": 94.92
+      },
+      "生醫兒科個人": [
+        {
+          "emp_id": "G05440",
+          "name": "陳薏如",
+          "department": "小兒部",
+          "total": 93,
+          "completed": 60,
+          "uncompleted": 33,
+          "rate": 64.52
+        },
+        {
+          "emp_id": "G05925",
+          "name": "黃厚瑄",
+          "department": "小兒部",
+          "total": 46,
+          "completed": 43,
+          "uncompleted": 3,
+          "rate": 93.48
+        },
+        {
+          "emp_id": "G04362",
+          "name": "朱壬杰",
+          "department": "小兒部",
+          "total": 42,
+          "completed": 41,
+          "uncompleted": 1,
+          "rate": 97.62
+        },
+        {
+          "emp_id": "G00741",
+          "name": "徐千婷",
+          "department": "小兒部",
+          "total": 116,
+          "completed": 116,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G01238",
+          "name": "廖君樺",
+          "department": "小兒部",
+          "total": 73,
+          "completed": 73,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G01546",
+          "name": "林函怡",
+          "department": "小兒部",
+          "total": 61,
+          "completed": 61,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G01580",
+          "name": "廖霙鳳",
+          "department": "小兒部",
+          "total": 70,
+          "completed": 70,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G02462",
+          "name": "賴佳妤",
+          "department": "小兒部",
+          "total": 36,
+          "completed": 36,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G02819",
+          "name": "劉思妤",
+          "department": "小兒部",
+          "total": 49,
+          "completed": 49,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G03466",
+          "name": "徐健豪",
+          "department": "小兒部",
+          "total": 42,
+          "completed": 42,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G03527",
+          "name": "蔡佰霖",
+          "department": "小兒部",
+          "total": 3,
+          "completed": 3,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G04560",
+          "name": "賴建亦",
+          "department": "小兒部",
+          "total": 14,
+          "completed": 14,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G04807",
+          "name": "趙佑晴",
+          "department": "小兒部",
+          "total": 61,
+          "completed": 61,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G41043",
+          "name": "周安國",
+          "department": "小兒部",
+          "total": 23,
+          "completed": 23,
+          "uncompleted": 0,
+          "rate": 100.0
+        }
+      ],
+      "新竹兒科": {
+        "department": "小兒部",
+        "total": 747,
+        "completed": 747,
+        "uncompleted": 0,
+        "rate": 100.0
+      },
+      "新竹兒科個人": [
+        {
+          "emp_id": "H01092",
+          "name": "楊德亮",
+          "department": "小兒部",
+          "total": 59,
+          "completed": 59,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H01546",
+          "name": "林函怡",
+          "department": "小兒部",
+          "total": 44,
+          "completed": 44,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H01871",
+          "name": "洪瑋勵",
+          "department": "小兒部",
+          "total": 97,
+          "completed": 97,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H02351",
+          "name": "賀紹茹",
+          "department": "小兒部",
+          "total": 94,
+          "completed": 94,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H04560",
+          "name": "賴建亦",
+          "department": "小兒部",
+          "total": 23,
+          "completed": 23,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H04579",
+          "name": "葉晴",
+          "department": "小兒部",
+          "total": 59,
+          "completed": 59,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H04965",
+          "name": "陳心渝",
+          "department": "小兒部",
+          "total": 103,
+          "completed": 103,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H05084",
+          "name": "吳愷祐",
+          "department": "小兒部",
+          "total": 55,
+          "completed": 55,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H06372",
+          "name": "許瑋芸",
+          "department": "小兒部",
+          "total": 31,
+          "completed": 31,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H07242",
+          "name": "黃翊展",
+          "department": "小兒部",
+          "total": 14,
+          "completed": 14,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41019",
+          "name": "張寶玲",
+          "department": "小兒部",
+          "total": 38,
+          "completed": 38,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41041",
+          "name": "傅俊閔",
+          "department": "小兒部",
+          "total": 39,
+          "completed": 39,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41046",
+          "name": "李孟如",
+          "department": "小兒部",
+          "total": 9,
+          "completed": 9,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41052",
+          "name": "陳麒年",
+          "department": "小兒部",
+          "total": 82,
+          "completed": 82,
+          "uncompleted": 0,
+          "rate": 100.0
+        }
+      ]
+    },
+    "日簽章率": {
+      "生醫兒科": {
+        "department": "小兒部",
+        "total": 357,
+        "completed": 323,
+        "uncompleted": 34,
+        "rate": 90.48
+      },
+      "生醫個人": [
+        {
+          "emp_id": "G05440",
+          "name": "陳薏如",
+          "department": "小兒部",
+          "total": 54,
+          "completed": 21,
+          "uncompleted": 33,
+          "rate": 38.89
+        },
+        {
+          "emp_id": "G04362",
+          "name": "朱壬杰",
+          "department": "小兒部",
+          "total": 22,
+          "completed": 21,
+          "uncompleted": 1,
+          "rate": 95.45
+        },
+        {
+          "emp_id": "G00741",
+          "name": "徐千婷",
+          "department": "小兒部",
+          "total": 57,
+          "completed": 57,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G01238",
+          "name": "廖君樺",
+          "department": "小兒部",
+          "total": 1,
+          "completed": 1,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G01546",
+          "name": "林函怡",
+          "department": "小兒部",
+          "total": 61,
+          "completed": 61,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G01580",
+          "name": "廖霙鳳",
+          "department": "小兒部",
+          "total": 50,
+          "completed": 50,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G02462",
+          "name": "賴佳妤",
+          "department": "小兒部",
+          "total": 22,
+          "completed": 22,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G02819",
+          "name": "劉思妤",
+          "department": "小兒部",
+          "total": 2,
+          "completed": 2,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G03466",
+          "name": "徐健豪",
+          "department": "小兒部",
+          "total": 24,
+          "completed": 24,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G03527",
+          "name": "蔡佰霖",
+          "department": "小兒部",
+          "total": 3,
+          "completed": 3,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G04560",
+          "name": "賴建亦",
+          "department": "小兒部",
+          "total": 14,
+          "completed": 14,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G04807",
+          "name": "趙佑晴",
+          "department": "小兒部",
+          "total": 24,
+          "completed": 24,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "G41043",
+          "name": "周安國",
+          "department": "小兒部",
+          "total": 23,
+          "completed": 23,
+          "uncompleted": 0,
+          "rate": 100.0
+        }
+      ],
+      "新竹兒科": {
+        "department": "小兒部",
+        "total": 283,
+        "completed": 283,
+        "uncompleted": 0,
+        "rate": 100.0
+      },
+      "新竹個人": [
+        {
+          "emp_id": "H01092",
+          "name": "楊德亮",
+          "department": "小兒部",
+          "total": 3,
+          "completed": 3,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H01871",
+          "name": "洪瑋勵",
+          "department": "小兒部",
+          "total": 41,
+          "completed": 41,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H02351",
+          "name": "賀紹茹",
+          "department": "小兒部",
+          "total": 31,
+          "completed": 31,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H04560",
+          "name": "賴建亦",
+          "department": "小兒部",
+          "total": 23,
+          "completed": 23,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H04579",
+          "name": "葉晴",
+          "department": "小兒部",
+          "total": 23,
+          "completed": 23,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H04965",
+          "name": "陳心渝",
+          "department": "小兒部",
+          "total": 64,
+          "completed": 64,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H05084",
+          "name": "吳愷祐",
+          "department": "小兒部",
+          "total": 32,
+          "completed": 32,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H07242",
+          "name": "黃翊展",
+          "department": "小兒部",
+          "total": 6,
+          "completed": 6,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41019",
+          "name": "張寶玲",
+          "department": "小兒部",
+          "total": 1,
+          "completed": 1,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41041",
+          "name": "傅俊閔",
+          "department": "小兒部",
+          "total": 31,
+          "completed": 31,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41046",
+          "name": "李孟如",
+          "department": "小兒部",
+          "total": 5,
+          "completed": 5,
+          "uncompleted": 0,
+          "rate": 100.0
+        },
+        {
+          "emp_id": "H41052",
+          "name": "陳麒年",
+          "department": "小兒部",
+          "total": 23,
+          "completed": 23,
+          "uncompleted": 0,
+          "rate": 100.0
+        }
+      ]
+    }
   }
 ]
